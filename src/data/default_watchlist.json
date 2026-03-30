@@ -1,0 +1,10 @@
+[
+  { "repo": "astral-sh/ruff",              "alias": "Ruff" },
+  { "repo": "astral-sh/uv",               "alias": "uv" },
+  { "repo": "microsoft/semantic-kernel",  "alias": "Semantic Kernel" },
+  { "repo": "langchain-ai/langchain",     "alias": "LangChain" },
+  { "repo": "langchain-ai/langgraph",     "alias": "LangGraph" },
+  { "repo": "openai/openai-python",       "alias": "OpenAI Python" },
+  { "repo": "fastapi/fastapi",            "alias": "FastAPI" },
+  { "repo": "google-gemini/gemini-cli",   "alias": "Gemini CLI" }
+]

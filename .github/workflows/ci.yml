@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Lint
+        run: ruff check src/ tests/
+
+      - name: Format check
+        run: ruff format --check src/ tests/
+
+      - name: Test
+        run: pytest --tb=short -q
+
+      - name: Naive datetime check
+        run: |
+          ! grep -rn "datetime\.now()" src/ || (echo "ERROR: naive datetime.now() found" && exit 1)
+          ! grep -rn "datetime\.utcnow()" src/ || (echo "ERROR: naive datetime.utcnow() found" && exit 1)
+
+      - name: Debug artifact check
+        run: |
+          ! grep -rn "pdb\.set_trace\|breakpoint()" src/ || (echo "ERROR: debug breakpoint found" && exit 1)
+
+      - name: Data JSON validity
+        run: python -c "import json, pathlib; [json.loads(p.read_text()) for p in pathlib.Path('data').glob('*.json')]"
+
+      - name: Requirements drift check
+        run: python .github/scripts/check_requirements.py
+
+      - name: Hook script validation
+        run: |
+          python .github/scripts/validate_hooks.py

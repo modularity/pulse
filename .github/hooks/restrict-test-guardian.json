@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "type": "command",
+        "command": "bash .github/hooks/scripts/restrict-to-tests.sh",
+        "windows": "pwsh -NonInteractive -File .github/hooks/scripts/restrict-to-tests.ps1",
+        "timeout": 10
+      }
+    ]
+  }
+}

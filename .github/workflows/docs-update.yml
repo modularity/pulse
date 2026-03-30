@@ -1,0 +1,31 @@
+name: Docs Update
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/cli.py'
+
+jobs:
+  docs-update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Create docs-update issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          COMMIT_MSG=$(git log -1 --format='%s' ${{ github.sha }})
+          BODY="Triggered automatically because \`src/cli.py\` changed in commit ${{ github.sha }}.
+
+          @copilot Please follow \`.github/agents/docs-update.agent.md\` to update \`README.md\` and \`ARCHITECTURE.md\` for any commands added or changed in this commit. If no docs are stale, close this issue with a comment explaining why."
+          ISSUE_URL=$(gh issue create \
+            --repo ${{ github.repository }} \
+            --title "docs: update README and ARCHITECTURE after: ${COMMIT_MSG}" \
+            --label "documentation,agent-task" \
+            --body "${BODY}")
+          

@@ -1,0 +1,29 @@
+{
+  "breaking_change": {
+    "Urgent": [
+      "Pin to the previous version immediately.",
+      "Read the migration guide before upgrading."
+    ],
+    "Act": [
+      "Search your codebase for direct uses of the changed API before upgrading.",
+      "Test against the new version before rolling it out."
+    ]
+  },
+  "deprecation": {
+    "Act": [
+      "Plan migration away from this deprecated API before the removal date.",
+      "Note the removal timeline and track it as a future migration task."
+    ]
+  },
+  "feature": {
+    "Review": [
+      "Read the release notes and assess whether this feature applies to your use case."
+    ]
+  },
+  "bugfix": {
+    "Review": [
+      "Check whether your version is affected and upgrade if so."
+    ]
+  },
+  "other": {}
+}
